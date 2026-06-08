@@ -1,0 +1,18 @@
+create folder sever in react app
+
+2. open server folder in CMD 
+3. npm init -y
+4. packages installation
+    npm install express cors pg nodemon
+    read all packages usage on npm site
+5. change project type to module in packacge json
+6. create src/ folder and create Server.js
+
+  client =====req====>> server
+  client <<====res=== server
+
+HTTP Protocols ===>> request methods
+GET POST PUT DELETE PATCH
+
+7. start the server
+    set script for running Server.js in package json
