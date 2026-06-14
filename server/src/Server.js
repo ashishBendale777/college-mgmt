@@ -1,17 +1,25 @@
-import express from "express"
+import express from "express";
+import cors from "cors";
+import collegeRoutes from "./routes/collegeRoutes.js";
+import courseRoutes from "./routes/courseRoutes.js";
+import departmentRoutes from "./routes/departmentRoutes.js";
+import bodyParser from "body-parser";
 
-//create express server
-const Server = express()
+const Server = express();
+
+Server.use(cors());
+// Server.use(express.json());
+Server.use(bodyParser.json())
 
 Server.get("/", (req, res) => {
-    res.send("Hello From Server")
-})
+  res.send("College Admission Server Running");
+});
 
-Server.get("/users",(req,res)=>{
-    const users = ["Ashish","Sam","Amol"]
-    res.json(users)
-})
-//start the server
-Server.listen(5000,()=>{
-    console.log("Server Started")
-})
+//http://localhost:5000/api/department/
+Server.use("/api/colleges", collegeRoutes);
+Server.use("/api/departments", departmentRoutes);
+Server.use("/api/courses", courseRoutes);
+
+Server.listen(5000, () => {
+  console.log("Server Started on port 5000");
+});
